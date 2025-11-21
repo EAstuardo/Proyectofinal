@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Sociedad y el Individuo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2dfdb 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            padding: 2.5rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 1.8rem;
+            background: white;
+            color: #26a69a;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 3   rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            color: #00897b;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #00897b;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: #00897b;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .subtopics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .subtopic-card {
+            background: white;
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border-top: 5px solid #00897b;
+        }
+
+        .subtopic-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .subtopic-card h3 {
+            color: #00695c;
+            margin-bottom: 1rem;
+        }
+
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .figure-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .figure-card h4 {
+            color: #00695c;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .expandable-section {
+            background: white;
+            border-radius: 14px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #00695c;
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            font-size: 1rem;
+        }
+
+        .section-header:hover {
+            background: #004d40;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+
+        .section-content.active {
+            max-height: 8000px;
+        }
+
+        .section-body {
+            padding: 2.5rem;
+        }
+
+        .toggle-icon {
+            transition: transform 0.4s;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        ul {
+            margin: 1.2rem 0;
+            padding-left: 2.2rem;
+            line-height: 1.9;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #26a69a 0%, #00897b 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 5rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .subtopics-grid,
+            .key-figures,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>La Sociedad y el Individuo</h1>
+        <p>Relación dialéctica entre persona y colectividad</p>
+        <a href="index.html" class="back-btn">Volver al inicio</a>
+    </header>
+
+    <div class="container">
+
+        <div class="intro-section">
+            <h2>La relación entre Sociedad e Individuo</h2>
+            <p style="text-align:justify; line-height:1.9;">
+                La sociedad y el individuo mantienen una relación dialéctica: la sociedad moldea al individuo mediante
+                normas, valores e instituciones,
+                mientras que los individuos, a través de sus acciones, transforman y recrean constantemente la sociedad.
+            </p>
+        </div>
+
+        <!-- Línea de Tiempo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('timeline')">
+                <h2>Línea de Tiempo Histórica</h2>
+                <span class="toggle-icon" id="icon-timeline">▼</span>
+            </div>
+            <div class="section-content" id="timeline">
+                <div class="section-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Siglo V a.C.</div>
+                            <h4>Aristóteles</h4>
+                            <p>“El hombre es un animal político” – nace en la polis.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1651</div>
+                            <h4>Thomas Hobbes</h4>
+                            <p>Leviatán: sin sociedad, vida “solo, pobre, desagradable, brutal y corta”.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1762</div>
+                            <h4>J.J. Rousseau</h4>
+                            <p>Contrato social: la sociedad puede corromper al individuo natural.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1897</div>
+                            <h4>Émile Durkheim</h4>
+                            <p>Estudio del suicidio: hechos sociales explican conductas individuales.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1902</div>
+                            <h4>Charles Cooley</h4>
+                            <p>Yo-espejo: la identidad se forma por cómo creemos que nos ven los demás.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Siglo XXI</div>
+                            <h4>Redes sociales</h4>
+                            <p>Nueva forma de construcción colectiva de la identidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Procesos clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('procesos')">
+                <h2>Procesos Clave de Socialización</h2>
+                <span class="toggle-icon" id="icon-procesos">▼</span>
+            </div>
+            <div class="section-content" id="procesos">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Socialización primaria</h3>
+                            <p>Familia: primeras normas, valores y lenguaje.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Socialización secundaria</h3>
+                            <p>Escuela, amigos, trabajo: roles especializados.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Agentes de socialización</h3>
+                            <p>Familia, escuela, pares, medios, religión, Estado.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Resocialización</h3>
+                            <p>Cambio profundo de identidad (ej. cárcel, sectas, migración).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pensadores clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('pensadores')">
+                <h2>Pensadores Fundamentales</h2>
+                <span class="toggle-icon" id="icon-pensadores">▼</span>
+            </div>
+            <div class="section-content" id="pensadores">
+                <div class="section-body">
+                    <div class="key-figures">
+                        <div class="figure-card">
+                            <h4>Émile Durkheim (1858-1917)</h4>
+                            <p>Hechos sociales como cosas externas al individuo.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Max Weber (1864-1920)</h4>
+                            <p>Acción social y comprensión del sentido subjetivo.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Karl Marx (1818-1883)</h4>
+                            <p>El ser social determina la conciencia.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>George H. Mead (1863-1931)</h4>
+                            <p>Teoría del yo: “self” surge en interacción.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Erving Goffman (1922-1982)</h4>
+                            <p>Dramaturgia social: todos actuamos roles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas y datos -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('stats')">
+                <h2>Datos Fundamentales de la sociedad e individuo</h2>
+                <span class="toggle-icon" id="icon-stats">▼</span>
+            </div>
+            <div class="section-content" id="stats">
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">90%</div>
+                            <div class="stat-label">Identidad influida por redes sociales (jóvenes)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Agentes principales de socialización</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">65%</div>
+                            <div class="stat-label">Guatemaltecos se identifican primero por comunidad/familia</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1 de cada 3</div>
+                            <div class="stat-label">Adolescentes sufre ciberacoso (Guatemala)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- En Guatemala -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('guatemala')">
+                <h2>La Sociedad y el Individuo en Guatemala</h2>
+                <span class="toggle-icon" id="icon-guatemala">▼</span>
+            </div>
+            <div class="section-content" id="guatemala">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Colectivismo maya</h3>
+                            <p>Identidad comunitaria prevalece sobre la individual.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Tequio y guetaguetza</h3>
+                            <p>Trabajo colectivo como valor central.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Familia extendida</h3>
+                            <p>Principal agente de socialización en zonas rurales.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Impacto de la migración</h3>
+                            <p>Ruptura de redes tradicionales y formación de nuevas identidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desafíos actuales -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('desafios')">
+                <h2>Desafíos Contemporáneos</h2>
+                <span class="toggle-icon" id="icon-desafios">▼</span>
+            </div>
+            <div class="section-content" id="desafios">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Individualismo digital</h3>
+                            <p>Redes sociales promueven narcisismo y aislamiento.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Pérdida de tejido social</h3>
+                            <p>Violencia y migración rompen comunidades.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Crisis de identidad juvenil</h3>
+                            <p>Conflicto entre valores tradicionales y globalización.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Fake news y polarización</h3>
+                            <p>Manipulación de la conciencia colectiva.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interactivo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('quiz')">
+                <h2>Juego: Adivina el Concepto</h2>
+                <span class="toggle-icon" id="icon-quiz">▼</span>
+            </div>
+            <div class="section-content" id="quiz">
+                <div class="section-body">
+                    <h3 style="text-align:center;margin-bottom:1.5rem;">Test de Conocimientos</h3>
+                    <div id="quiz-container"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 <strong>LA SOCIEDAD Y EL INDIVIDUO</strong> | Proyecto Educativo Guatemala</p>
+    </footer>
+
+    <script>
+        function toggleSection(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+
+        const preguntas = [
+            { p: "¿Quién dijo que el hombre es un 'animal político'?", o: ["Platón", "Aristóteles", "Hobbes"], r: 1 },
+            { p: "¿Qué estudió Durkheim con el suicidio?", o: ["Hechos individuales", "Hechos sociales", "Hechos biológicos"], r: 1 },
+            { p: "¿Qué concepto explica que nos vemos como creemos que nos ven los demás?", o: ["Yo-espejo", "Dramaturgia", "Contrato social"], r: 0 },
+            { p: "¿En qué tipo de sociedades prevalece la identidad colectiva sobre la individual?", o: ["Occidentales modernas", "Comunidades mayas tradicionales", "Urbanas globalizadas"], r: 1 },
+            { p: "¿Quién desarrolló la teoría dramatúrgica social?", o: ["Goffman", "Mead", "Weber"], r: 0 }
+        ];
+
+        let i = 0, puntaje = 0;
+        function mostrar() {
+            if (i >= preguntas.length) {
+                document.getElementById("quiz-container").innerHTML = `<div style="text-align:center;background:white;padding:30px;border-radius:15px;">
+            <h3>¡Finalizado!</h3><p>Puntaje: <strong>${puntaje}/${preguntas.length}</strong></p>
+            <button onclick="location.reload()" style="padding:12px 25px;background:#00695c;color:white;border:none;border-radius:8px;cursor:pointer;">Jugar de nuevo</button>
+        </div>`;
+                return;
+            }
+            const q = preguntas[i];
+            document.getElementById("quiz-container").innerHTML = `
+        <div style="background:white;padding:25px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+            <p style="margin-bottom:20px;color:#00695c;font-weight:bold;">Pregunta ${i + 1} de ${preguntas.length}</p>
+            <h4 style="margin-bottom:20px;">${q.p}</h4>
+            ${q.o.map((op, idx) => `
+                <button onclick="responder(${idx})" style="display:block;width:100%;margin:10px 0;padding:15px;background:#00897b;color:white;border:none;border-radius:10px;font-size:1.1rem;cursor:pointer;">
+                    ${op}
+                </button>
+            `).join("")}
+        </div>`;
+        }
+        function responder(res) {
+            if (res === preguntas[i].r) { puntaje++; alert("¡Correcto!"); }
+            else alert("Incorrecto");
+            i++; mostrar();
+        }
+        mostrar();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura - Género, Equidad y Multiculturalidad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 400;
+            text-shadow: none;
+        }
+
+        header h1 .brand {
+            font-weight: 700;
+            color: #ff5500;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            height: 450px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&h=600&fit=crop') center/cover;
+            opacity: 0.3;
+        }
+
+        .hero-banner-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+        }
+
+        .hero-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: #ff5500;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 85, 0, 0.4);
+        }
+
+        .hero-btn:hover {
+            background: #ff6a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 85, 0, 0.6);
+        }
+
+        /* Mensajes Clave */
+        .key-messages {
+            background: #111;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .key-messages h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff5500;
+        }
+
+        .messages-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .message-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: #ff5500;
+        }
+
+        .message-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff5500;
+        }
+
+        .message-card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Sección de Temas */
+        .section-intro {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-intro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .section-intro p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto 1rem;
+        }
+
+        .cards-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            position: relative;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.7);
+            transition: filter 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            filter: grayscale(0%) brightness(0.5);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .card-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .card-btn:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Colores específicos para cada card */
+        .card-1 .card-content {
+            background: linear-gradient(to top, rgba(255, 107, 107, 0.9), transparent);
+        }
+
+        .card-2 .card-content {
+            background: linear-gradient(to top, rgba(78, 205, 196, 0.9), transparent);
+        }
+
+        .card-3 .card-content {
+            background: linear-gradient(to top, rgba(168, 230, 207, 0.9), transparent);
+        }
+
+        .card-4 .card-content {
+            background: linear-gradient(to top, rgba(255, 139, 148, 0.9), transparent);
+        }
+
+        .card-5 .card-content {
+            background: linear-gradient(to top, rgba(131, 149, 167, 0.9), transparent);
+        }
+
+        /* Sección Blog/Noticias */
+        .blog-section {
+            background: #0a0a0a;
+            padding: 4rem 2rem;
+        }
+
+        .blog-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff5500;
+        }
+
+        .blog-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            color: #ff5500;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .blog-link {
+            color: #ff5500;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .blog-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Sección Recursos */
+        .resources-section {
+            padding: 4rem 2rem;
+            background: #111;
+        }
+
+        .resources-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff5500;
+        }
+
+        .resources-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .resource-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .resource-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ff5500;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+
+        .resource-list a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .resource-list a:hover {
+            color: #ff5500;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 968px) {
+            .messages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .card {
+                height: 350px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-banner {
+                height: 350px;
+            }
+
+            .hero-banner h2 {
+                font-size: 2rem;
+            }
+
+            .hero-banner p {
+                font-size: 1.1rem;
+            }
+
+            .section-intro h2,
+            .key-messages h2,
+            .blog-section h2,
+            .resources-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 1rem;
+            }
+
+            header h1 {
+                font-size: 1rem;
+            }
+
+            .hero-banner {
+                height: 300px;
+            }
+
+            .hero-banner h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-banner p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .hero-btn {
+                padding: 0.8rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                height: 320px;
+            }
+
+            .card-content {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.4rem;
+            }
+
+            .key-messages,
+            .blog-section,
+            .resources-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1><span class="brand">CULTURA</span> | Género, Equidad y Multiculturalidad</h1>
+    </header>
+
+    <!-- Hero Banner - Página de Inicio -->
+    <div class="hero-banner">
+        <div class="hero-banner-content">
+            <h2>DiversaMente</h2>
+            <p>Explora, aprende y comparte conocimiento sobre Multiculturalidad, Género y Equidad. Un espacio educativo
+                dedicado a promover la diversidad, la justicia social y los derechos humanos.</p>
+        </div>
+    </div>
+
+    <!-- Mensajes Clave -->
+    <section class="key-messages">
+        <h2>Nuestros Pilares Fundamentales</h2>
+        <div class="messages-grid">
+            <div class="message-card">
+                <div class="message-icon">🌍</div>
+                <h3>Multiculturalidad</h3>
+                <p>Celebramos la diversidad cultural como fuente de riqueza social. Reconocemos y respetamos las
+                    diferentes tradiciones, lenguas y cosmovisiones que enriquecen nuestra sociedad.</p>
+            </div>
+            <div class="message-card">
+                <div class="message-icon">⚖</div>
+                <h3>Género</h3>
+                <p>Promovemos la igualdad de género y el reconocimiento de los derechos de todas las identidades.
+                    Trabajamos por eliminar estereotipos y construir espacios inclusivos.</p>
+            </div>
+            <div class="message-card">
+                <div class="message-icon">🤝</div>
+                <h3>Equidad</h3>
+                <p>Defendemos la justicia social y el acceso equitativo a oportunidades. Buscamos eliminar barreras y
+                    construir una sociedad más justa e inclusiva para todas las personas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secciones Principales: 5 Temas Importantes -->
+    <div class="cards-container">
+        <!-- Card 1: Multiculturalidad -->
+        <div class="card card-1">
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop"
+                alt="Multiculturalidad">
+            <div class="card-content">
+                <h3 class="card-title">Cultura y Sociedad</h3>
+                <p class="card-subtitle">Artículos, historias y recursos sobre diversas culturas</p>
+                <a href="culturaysociedad.html" class="card-btn" target="_blank">Explorar Ahora</a>
+            </div>
+        </div>
+
+        <!-- Card 2: Género -->
+        <div class="card card-2">
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop" alt="Género">
+            <div class="card-content">
+                <h3 class="card-title">Sociedad e Individuo</h3>
+                <p class="card-subtitle">Información sobre derechos y movimientos feministas</p>
+                <a href="sociedadyindividuo.html" class="card-btn" target="_blank">Explorar Ahora</a>
+            </div>
+        </div>
+
+        <!-- Card 3: Equidad -->
+        <div class="card card-3">
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=600&fit=crop" alt="Equidad">
+            <div class="card-content">
+                <h3 class="card-title">Historia de género</h3>
+                <p class="card-subtitle">Recursos sobre justicia social y prácticas inclusivas</p>
+                <a href="historiagenero.html" class="card-btn" target="_blank">Explorar Ahora</a>
+            </div>
+        </div>
+
+        <!-- Card 4: Historia de Procesos de Género -->
+        <div class="card card-4">
+            <img class="card-image"
+                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&h=600&fit=crop"
+                alt="Historia de Género">
+            <div class="card-content">
+                <h3 class="card-title">Problemas de género</h3>
+                <p class="card-subtitle">Luchas históricas por la igualdad</p>
+                <a href="problemas.html" class="card-btn" target="_blank">Explorar Ahora</a>
+            </div>
+        </div>
+
+        <!-- Card 5: Cultura y Sociedad -->
+        <div class="card card-5">
+            <img class="card-image" src="https://images.unsplash.com/photo-1544306094-e2dcf9479da3?w=800&h=600&fit=crop"
+                alt="Cultura y Sociedad">
+            <div class="card-content">
+                <h3 class="card-title">Etnocentrismo</h3>
+                <p class="card-subtitle">Conocimiento y valores compartidos</p>
+                <a href="etnocentrismo.html" class="card-btn" target="_blank">Explorar Ahora</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog o Noticias -->
+    <section class="blog-section" id="blog">
+        <h2>Blog y Noticias</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img class="blog-image"
+                    src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=200&fit=crop" alt="Blog">
+                <div class="blog-content">
+                    <p class="blog-date">15 de Octubre, 2024</p>
+                    <h3>Día Internacional de la Mujer Rural</h3>
+                    <p>Celebramos el papel fundamental de las mujeres rurales en el desarrollo sostenible y la seguridad
+                        alimentaria.</p>
+                    <a href="#" class="blog-link"></a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img class="blog-image"
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=200&fit=crop" alt="Blog">
+                <div class="blog-content">
+                    <p class="blog-date">8 de Octubre, 2024</p>
+                    <h3>Conferencia sobre Diversidad Cultural</h3>
+                    <p>Evento internacional que reúne a expertos para dialogar sobre políticas de inclusión cultural.
+                    </p>
+                    <a href="#" class="blog-link"></a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img class="blog-image"
+                    src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400&h=200&fit=crop" alt="Blog">
+                <div class="blog-content">
+                    <p class="blog-date">1 de Octubre, 2024</p>
+                    <h3>Nuevas Políticas de Equidad Laboral</h3>
+                    <p>Análisis de las nuevas regulaciones para promover la igualdad salarial y de oportunidades.</p>
+                    <a href="#" class="blog-link"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos -->
+    <section class="resources-section" id="recursos">
+        <h2>Recursos Educativos</h2>
+        <div class="resources-grid">
+            <div class="resource-category">
+                <h3>📚 Libros y Artículos</h3>
+                <ul class="resource-list">
+                    <li><a href="https://transreads.org/wp-content/uploads/2019/03/2019-03-18_5c8fe73d717ca_judith-butler-el-genero-en-disputa1.pdf"
+                            target="_blank">"El Género en Disputa" - Judith Butler</a></li>
+                    <li><a href="https://www.u-cursos.cl/ingenieria/2012/1/IN73H/1/material_docente/bajar?id_material=434324"
+                            target="_blank">"Multiculturalismo" - Charles Taylor</a></li>
+                    <li><a href="https://www.servicioskoinonia.org/biblioteca/general/FreirePedagogiadelOprimido.pdf"
+                            target="_blank">"Pedagogía del Oprimido" - Paulo Freire</a></li>
+                    <li><a href="https://equityhealthj.biomedcentral.com/articles/10.1186/s12939-020-01332-y"
+                            target="_blank">Artículos académicos sobre equidad social</a></li>
+                </ul>
+            </div>
+            <div class="resource-category">
+                <h3>🎥 Vídeos Educativos</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/watch?v=jz3Z1wtqtu0" target="_blank">Documentales sobre
+                            diversidad cultural</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=CnXizUTJfYQ" target="_blank">TED Talks sobre género y
+                            equidad</a></li>
+                    <li><a href="https://www.youtube.com/watch?v=_GrIxHvDWm4" target="_blank">Conferencias sobre
+                            derechos humanos</a></li>
+                    <li><a href="https://www.youtube.com/playlist?list=PLZ6TIj4tHEIsHjpSwxY2Egs5AitoNO_ZC"
+                            target="_blank">Series educativas sobre inclusión</a></li>
+                </ul>
+            </div>
+            <div class="resource-category">
+                <h3>🏢 Organizaciones</h3>
+                <ul class="resource-list">
+                    <li><a href="https://www.unwomen.org/es" target="_blank">ONU Mujeres</a></li>
+                    <li><a href="https://www.unesco.org/es/diversity-cultural-expression" target="_blank">UNESCO -
+                            Diversidad Cultural</a></li>
+                    <li><a href="https://www.amnesty.org/es/" target="_blank">Amnistía Internacional</a></li>
+                    <li><a href="https://www.corteidh.or.cr/" target="_blank">Organizaciones locales de derechos
+                            humanos</a></li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </section>
+    <br><br>
+
+    <form id="formComentario">
+        <h2>Deja tu comentario</h2>
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <input type="email" id="correo" placeholder="Tu correo" required>
+        <textarea id="comentario" placeholder="Tu comentario..." required></textarea>
+        <button type="submit">Enviar</button>
+        <p id="estado"></p>
+    </form>
+
+    <script>
+        document.getElementById('formComentario').addEventListener('submit', e => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const comentario = document.getElementById('comentario').value;
+            const estado = document.getElementById('estado');
+
+            fetch('https://script.google.com/macros/s/AKfycbyDTIE9kaH62MHI5omrDA9KQdiENE3lU-8HHWsanqS3dRrK_meTy0l-K3JpUgGWtNgvtA/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify({ nombre, correo, comentario }),
+                headers: { 'Content-Type': 'application/json' }
+            })
+                .then(() => {
+                    estado.textContent = "Comentario enviado correctamente";
+                    estado.style.color = "green";
+                    document.getElementById('formComentario').reset();
+                })
+                .catch(err => {
+                    estado.textContent = "No se pudo enviar el comentario";
+                    estado.style.color = "red";
+                    console.error(err);
+                });
+        });
+    </script>
+
+    <div class="sec">
+        <p class="titulo">Desarrolladores </p>
+    </div>
+
+    <div class="profiles-container">
+        <div class="profile">
+            <div class="glow">
+                <img src="herielis.jpg" alt="Tu Foto">
+            </div>
+            <h2>Herielis Tajiboy</h2>
+            <p>Apasionada por la tecnología</p>
+            <p class="btn"><a href="tel:+50257447011">Contactanos al correo tajiboyherielis@gmail.com</a></p>
+        </div>
+
+        <div class="profile">
+            <div class="glow">
+                <img src="selvin.jpg" alt="Tu Foto">
+            </div>
+            <h2>Estuardo Alvarez</h2>
+            <p>Apasionado por la tecnología</p>
+            <p class="btn"><a href="tel:+50257447011">Contactanos al ea9493088@gmail.com</a></p>
+        </div>
+    </div>
+
+    <style>
+        body {
+            background: #0a0a0a;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .profiles-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            /* Espacio entre las tarjetas */
+            flex-wrap: wrap;
+            /* Para que se acomoden en móvil */
+            margin-top: 50px;
+        }
+
+        .profile {
+            text-align: center;
+            color: white;
+        }
+
+        .glow {
+            width: 180px;
+            height: 180px;
+            margin: auto;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(45deg, #0299e5, #ff5500, #ff5500);
+            background-size: 200% 200%;
+            animation: glowMove 4s linear infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .glow img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            object-fit: cover;
+        }
+
+        .titulo {
+            font-size: 40px;
+            text-align: center;
+            color: #ff5500;
+        }
+
+
+
+        @keyframes glowMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        form {
+            background: rgb(0, 0, 0);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            border: rgb(255, 140, 0) 1px solid;
+
+            /* 🔽 Esto centra el formulario dentro de su contenedor */
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input,
+        textarea,
+        button {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #cccccc;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff5500;
+        }
+
+        .comentarios {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            /* no en medio de la pantalla */
+            padding: 40px 0;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .profile .glow {
+            width: 150px;
+            /* tamaño del círculo */
+            height: 150px;
+            border-radius: 50%;
+            /* hace el círculo */
+            overflow: hidden;
+            /* corta lo que se sale */
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* ajusta la imagen sin deformar */
+            object-position: center top;
+            /* o 'center center' para centrar */
+        }
+    </style>
+
+
+    <footer>
+        <p>&copy; 2025 <strong>CULTURA</strong> | Género, Equidad y Multiculturalidad | Proyecto Educativo</p>
+    </footer>
+</body>
+
+</html>

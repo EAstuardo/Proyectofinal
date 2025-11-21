@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura y Sociedad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtopics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .subtopic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .subtopic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subtopic-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .subtopic-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .concept-box h4 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+        }
+
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .figure-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .figure-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .figure-card .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+        }
+
+        .expandable-section {
+            background: white;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            background: #667eea;
+            color: white;
+            padding: 1.2rem;
+            cursor: pointer;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .section-header:hover {
+            background: #5568d3;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .section-content.active {
+            max-height: 5000px;
+        }
+
+        .section-body {
+            padding: 2rem;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .subtopics-grid,
+            .key-figures,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cultura y Sociedad</h1>
+        <p>Explorando el tejido social y la identidad colectiva</p>
+        <a href="cultura.html" class="back-btn">← Volver al inicio</a>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>¿Qué es la Cultura y Sociedad?</h2>
+            <p style="text-align: justify; line-height: 1.8;">
+                La cultura es el conjunto de conocimientos, valores, creencias, normas, tradiciones y expresiones que
+                caracterizan a un grupo social.
+                Es el tejido que sostiene la identidad colectiva y guía el comportamiento de los individuos dentro de la
+                sociedad,
+                transmitido de generación en generación a través de la socialización.
+            </p>
+        </div>
+
+        <!-- Línea de Tiempo Histórica -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('timeline')">
+                <h2>Línea de Tiempo: Evolución Cultural</h2>
+                <span class="toggle-icon" id="icon-timeline">▼</span>
+            </div>
+            <div class="section-content" id="timeline">
+                <div class="section-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">40,000 a.C.</div>
+                            <h4>Primeras manifestaciones culturales</h4>
+                            <p>Pinturas rupestres en cuevas como Altamira (España) y Lascaux (Francia). Los humanos
+                                expresan su relación con el entorno mediante arte visual.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">3500 a.C.</div>
+                            <h4>Invención de la escritura</h4>
+                            <p>Los sumerios en Mesopotamia desarrollan la escritura cuneiforme, revolucionando la
+                                transmisión cultural y permitiendo la preservación del conocimiento.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">1500-500 a.C.</div>
+                            <h4>Civilizaciones mesoamericanas</h4>
+                            <p>Los olmecas establecen las bases culturales de Mesoamérica. Posteriormente, mayas y
+                                aztecas desarrollan sistemas complejos de escritura, astronomía y organización social.
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">Siglo XV-XVIII</div>
+                            <h4>Colonización europea</h4>
+                            <p>Encuentro de culturas, imposición cultural europea y resistencia de pueblos originarios.
+                                Sincretismo cultural en América Latina.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">1948</div>
+                            <h4>Declaración Universal de Derechos Humanos (UNESCO)</h4>
+                            <p>Reconocimiento internacional del derecho a participar en la vida cultural y al respeto de
+                                la diversidad cultural.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">2001</div>
+                            <h4>Declaración Universal sobre Diversidad Cultural (UNESCO)</h4>
+                            <p>La diversidad cultural es declarada "patrimonio común de la humanidad", tan necesaria
+                                como la biodiversidad para la supervivencia humana.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Componentes de la Cultura -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('componentes')">
+                <h2> Componentes de la Cultura</h2>
+                <span class="toggle-icon" id="icon-componentes">▼</span>
+            </div>
+            <div class="section-content" id="componentes">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Cultura Material</h3>
+                            <p><strong>Definición:</strong> Objetos físicos creados por una sociedad.</p>
+                            <p><strong>Ejemplos:</strong></p>
+                            <ul>
+                                <li>Herramientas y tecnología</li>
+                                <li>Arquitectura y monumentos</li>
+                                <li>Vestimenta tradicional</li>
+                                <li>Arte y artesanías</li>
+                            </ul>
+                            <p><strong>Importancia:</strong> Refleja el nivel de desarrollo tecnológico y las
+                                prioridades estéticas de una cultura.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Cultura Inmaterial</h3>
+                            <p><strong>Definición:</strong> Ideas, creencias, valores y normas compartidas.</p>
+                            <p><strong>Incluye:</strong></p>
+                            <ul>
+                                <li>Lenguaje y comunicación</li>
+                                <li>Religión y espiritualidad</li>
+                                <li>Normas sociales y leyes</li>
+                                <li>Valores morales y éticos</li>
+                                <li>Conocimientos y saberes</li>
+                            </ul>
+                            <p><strong>Importancia:</strong> Guía el comportamiento social y define la identidad
+                                colectiva.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Instituciones Sociales</h3>
+                            <p><strong>Definición:</strong> Estructuras organizadas que regulan aspectos de la vida
+                                social.</p>
+                            <p><strong>Principales instituciones:</strong></p>
+                            <ul>
+                                <li><strong>Familia:</strong> Socialización primaria</li>
+                                <li><strong>Educación:</strong> Transmisión de conocimientos</li>
+                                <li><strong>Religión:</strong> Sentido y trascendencia</li>
+                                <li><strong>Gobierno:</strong> Orden y justicia</li>
+                                <li><strong>Economía:</strong> Producción y distribución</li>
+                            </ul>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Lenguaje y Comunicación</h3>
+                            <p><strong>Definición:</strong> Sistema de símbolos para transmitir significados.</p>
+                            <p><strong>Funciones:</strong></p>
+                            <ul>
+                                <li>Comunicación de ideas y emociones</li>
+                                <li>Transmisión de cultura</li>
+                                <li>Construcción de identidad</li>
+                                <li>Organización del pensamiento</li>
+                            </ul>
+                            <p><strong>Dato:</strong> En Guatemala se hablan 25 idiomas: español, 22 idiomas mayas,
+                                garífuna y xinca.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pensadores Clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('pensadores')">
+                <h2>Pensadores Clave en Cultura y Sociedad</h2>
+                <span class="toggle-icon" id="icon-pensadores">▼</span>
+            </div>
+            <div class="section-content" id="pensadores">
+                <div class="section-body">
+                    <div class="key-figures">
+                        <div class="figure-card">
+                            <h4>Edward Tylor</h4>
+                            <div class="date">1832-1917</div>
+                            <p><strong>Contribución:</strong> Primera definición antropológica de cultura como "ese todo
+                                complejo que incluye conocimiento, creencias, arte, moral, derecho..."</p>
+                            <p><strong>Obra:</strong> "Primitive Culture" (1871)</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Franz Boas</h4>
+                            <div class="date">1858-1942</div>
+                            <p><strong>Contribución:</strong> Padre del relativismo cultural. Propuso estudiar cada
+                                cultura en sus propios términos.</p>
+                            <p><strong>Impacto:</strong> Revolucionó la antropología rechazando el evolucionismo
+                                cultural.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Bronisław Malinowski</h4>
+                            <div class="date">1884-1942</div>
+                            <p><strong>Contribución:</strong> Desarrolló la observación participante como método
+                                etnográfico.</p>
+                            <p><strong>Teoría:</strong> Funcionalismo - cada elemento cultural cumple una función
+                                específica.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Claude Lévi-Strauss</h4>
+                            <div class="date">1908-2009</div>
+                            <p><strong>Contribución:</strong> Estructuralismo - las culturas comparten estructuras
+                                mentales universales.</p>
+                            <p><strong>Obra:</strong> "Antropología Estructural" (1958)</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Clifford Geertz</h4>
+                            <div class="date">1926-2006</div>
+                            <p><strong>Contribución:</strong> Interpretativismo - la cultura como sistema de
+                                significados.</p>
+                            <p><strong>Concepto:</strong> "Descripción densa" de las prácticas culturales.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Pierre Bourdieu</h4>
+                            <div class="date">1930-2002</div>
+                            <p><strong>Contribución:</strong> Concepto de "capital cultural" y "habitus".</p>
+                            <p><strong>Impacto:</strong> Explicó cómo la cultura reproduce desigualdades sociales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas Culturales -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('stats')">
+                <h2>¿Cuantas diversidades de cultura existen?</h2>
+                <span class="toggle-icon" id="icon-stats">▼</span>
+            </div>
+            <div class="section-content" id="stats">
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">7,000+</div>
+                            <div class="stat-label">Idiomas vivos en el mundo</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-number">476</div>
+                            <div class="stat-label">Millones de pueblos indígenas (6% población mundial)</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-number">5,000+</div>
+                            <div class="stat-label">Grupos étnicos distintos</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-number">43%</div>
+                            <div class="stat-label">Población maya en Guatemala</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-number">40%</div>
+                            <div class="stat-label">De idiomas en peligro de extinción</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-number">1,154</div>
+                            <div class="stat-label">Sitios Patrimonio Mundial UNESCO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cultura en Guatemala -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('guatemala')">
+                <h2>Cultura en Guatemala</h2>
+                <span class="toggle-icon" id="icon-guatemala">▼</span>
+            </div>
+            <div class="section-content" id="guatemala">
+                <div class="section-body">
+                    <div class="concept-box">
+                        <h4>Diversidad Cultural Guatemalteca</h4>
+                        <p>Guatemala es reconocida como uno de los países más diversos culturalmente en América Latina,
+                            con una rica herencia maya que persiste hasta hoy.</p>
+                    </div>
+
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Pueblos Mayas</h3>
+                            <p><strong>22 grupos étnicos mayas:</strong></p>
+                            <ul style="font-size: 0.9rem;">
+                                <li>K'iche', Kaqchikel, Mam, Q'eqchi'</li>
+                                <li>Tz'utujil, Poqomchi', Achi</li>
+                                <li>Q'anjob'al, Ixil, y otros</li>
+                            </ul>
+                            <p><strong>Patrimonio:</strong> Tikal (UNESCO), textiles tradicionales, cosmovisión maya.
+                            </p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Pueblo Garífuna</h3>
+                            <p>Descendientes de africanos y caribes, ubicados en la costa atlántica.</p>
+                            <p><strong>Aportes:</strong></p>
+                            <ul>
+                                <li>Música punta y paranda</li>
+                                <li>Gastronomía caribeña</li>
+                                <li>Idioma garífuna</li>
+                            </ul>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Pueblo Xinca</h3>
+                            <p>Pueblo originario pre-maya del oriente guatemalteco.</p>
+                            <p><strong>Estado:</strong> Idioma en peligro de extinción, esfuerzos de revitalización
+                                cultural en Jutiapa y Santa Rosa.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Población Ladina/Mestiza</h3>
+                            <p>Mezcla de herencia europea e indígena.</p>
+                            <p><strong>Características:</strong> Idioma español, religión católica predominante,
+                                influencia de cultura occidental.</p>
+                        </div>
+                    </div>
+
+                    <div class="concept-box">
+                        <h4>Patrimonio Cultural de Guatemala</h4>
+                        <ul>
+                            <li><strong>Tikal (1979):</strong> Sitio arqueológico maya, Patrimonio Mundial UNESCO</li>
+                            <li><strong>Antigua Guatemala (1979):</strong> Ciudad colonial, Patrimonio Mundial UNESCO
+                            </li>
+                            <li><strong>Rabinal Achí (2005):</strong> Drama-danza precolombino, Patrimonio Inmaterial
+                                UNESCO</li>
+                            <li><strong>Lengua, danza y música de los garífunas (2008):</strong> Patrimonio Inmaterial
+                                UNESCO</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desafíos Contemporáneos -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('desafios')">
+                <h2> Desafíos Culturales Contemporáneos</h2>
+                <span class="toggle-icon" id="icon-desafios">▼</span>
+            </div>
+            <div class="section-content" id="desafios">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Globalización Cultural</h3>
+                            <p><strong>Impacto positivo:</strong></p>
+                            <ul>
+                                <li>Intercambio cultural</li>
+                                <li>Acceso a información</li>
+                                <li>Conexión global</li>
+                            </ul>
+                            <p><strong>Impacto negativo:</strong></p>
+                            <ul>
+                                <li>Homogenización cultural</li>
+                                <li>Pérdida de lenguas nativas</li>
+                                <li>Dominación cultural occidental</li>
+                            </ul>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Preservación Cultural</h3>
+                            <p><strong>Desafíos:</strong></p>
+                            <ul>
+                                <li>Pérdida de idiomas indígenas</li>
+                                <li>Migración y desplazamiento</li>
+                                <li>Falta de recursos económicos</li>
+                                <li>Discriminación cultural</li>
+                            </ul>
+                            <p><strong>Soluciones:</strong> Educación bilingüe, documentación cultural, apoyo
+                                gubernamental.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Apropiación Cultural</h3>
+                            <p><strong>Definición:</strong> Adopción de elementos culturales por grupos dominantes sin
+                                reconocimiento ni respeto.</p>
+                            <p><strong>Ejemplo:</strong> Uso comercial de textiles mayas sin compensación a comunidades.
+                            </p>
+                            <p><strong>Alternativa:</strong> Apreciación cultural respetuosa y colaboración equitativa.
+                            </p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Derechos Culturales</h3>
+                            <p><strong>Convenio 169 OIT:</strong> Protección de pueblos indígenas y tribales (ratificado
+                                por Guatemala en 1996).</p>
+                            <p><strong>Incluye:</strong></p>
+                            <ul>
+                                <li>Derecho a la consulta</li>
+                                <li>Protección de territorios</li>
+                                <li>Preservación cultural</li>
+                                <li>Educación intercultural</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juego Interactivo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('juego')">
+                <h2>Juego Interactivo: Quiz Cultural</h2>
+                <span class="toggle-icon" id="icon-juego">▼</span>
+            </div>
+            <div class="section-content" id="juego">
+                <div class="section-body">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">🎯 Quiz: Cultura y Sociedad</h3>
+                    <div class="quiz-container" id="quiz-cultura"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 <strong>CULTURA Y SOCIEDAD</strong> | Proyecto Educativo</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Explorando la diversidad cultural y la identidad colectiva</p>
+    </footer>
+
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const icon = document.getElementById('icon-' + sectionId);
+
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Auto-abrir primera sección
+    
+        const preguntasCultura = [
+            {
+                pregunta: "¿Qué es la cultura?",
+                opciones: [
+                    "Un conjunto de costumbres, valores y conocimientos de una sociedad",
+                    "Un estilo de vida individual",
+                    "Solo tradiciones antiguas"
+                ],
+                respuesta: 0
+            },
+            {
+                pregunta: "¿Cuántos idiomas se hablan en Guatemala?",
+                opciones: [
+                    "5",
+                    "15",
+                    "25"
+                ],
+                respuesta: 2
+            },
+            {
+                pregunta: "¿Qué civilización construyó Tikal?",
+                opciones: [
+                    "Azteca",
+                    "Maya",
+                    "Inca"
+                ],
+                respuesta: 1
+            },
+            {
+                pregunta: "¿Qué es la cultura material?",
+                opciones: [
+                    "Ideas y valores",
+                    "Objetos físicos creados por una sociedad",
+                    "Religiones del mundo"
+                ],
+                respuesta: 1
+            },
+            {
+                pregunta: "¿Qué protege el Convenio 169 de la OIT?",
+                opciones: [
+                    "Derechos culturales de los pueblos indígenas",
+                    "Reglas del comercio internacional",
+                    "Normas educativas europeas"
+                ],
+                respuesta: 0
+            }
+        ];
+
+        let indicePregunta = 0;
+        let puntaje = 0;
+
+        function mostrarPregunta() {
+            const quiz = document.getElementById("quiz-cultura");
+            const actual = preguntasCultura[indicePregunta];
+
+            quiz.innerHTML = `
+        <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+            <h3 style="color:#667eea;margin-bottom:15px;">${actual.pregunta}</h3>
+            ${actual.opciones.map((op, i) => `
+                <button onclick="verificarRespuesta(${i})"
+                    style="
+                        display:block;
+                        width:100%;
+                        margin:10px 0;
+                        padding:12px;
+                        background:#667eea;
+                        color:white;
+                        border:none;
+                        border-radius:8px;
+                        cursor:pointer;
+                        font-size:1rem;
+                    ">
+                    ${op}
+                </button>
+            `).join("")}
+            <p style="margin-top:15px;color:#555;">Pregunta ${indicePregunta + 1} de ${preguntasCultura.length}</p>
+        </div>
+    `;
+        }
+
+        function verificarRespuesta(indice) {
+            if (indice === preguntasCultura[indicePregunta].respuesta) {
+                puntaje++;
+                alert("✔ ¡Correcto!");
+            } else {
+                alert("❌ Incorrecto");
+            }
+
+            indicePregunta++;
+
+            if (indicePregunta < preguntasCultura.length) {
+                mostrarPregunta();
+            } else {
+                mostrarResultado();
+            }
+        }
+
+        function mostrarResultado() {
+            const quiz = document.getElementById("quiz-cultura");
+
+            quiz.innerHTML = `
+        <div style="background:white;padding:25px;border-radius:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+            <h2 style="color:#667eea;">🎉 ¡Quiz Completado!</h2>
+            <p style="font-size:1.2rem;margin-top:10px;">Obtviste <strong>${puntaje}</strong> de <strong>${preguntasCultura.length}</strong> puntos.</p>
+
+            <button onclick="reiniciarQuiz()" 
+                style="
+                    margin-top:20px;
+                    padding:12px 20px;
+                    background:#667eea;
+                    color:white;
+                    border:none;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Reintentar Quiz
+            </button>
+        </div>
+    `;
+        }
+
+        function reiniciarQuiz() {
+            indicePregunta = 0;
+            puntaje = 0;
+            mostrarPregunta();
+        }
+
+        // Inicializar quiz automáticamente
+        window.addEventListener("load", () => {
+            mostrarPregunta();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de los Procesos de Género</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: white;
+            color: #9c27b0;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-section h2 {
+            color: #9c27b0;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #e91e63;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtopics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .subtopic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #e91e63;
+        }
+
+        .subtopic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subtopic-card h3 {
+            color: #9c27b0;
+            margin-bottom: 1rem;
+        }
+
+        .concept-box {
+            background: #f8f9fa;
+            border-left: 4px solid #e91e63;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .concept-box h4 {
+            color: #9c27b0;
+            margin-bottom: 0.8rem;
+        }
+
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .figure-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .figure-card h4 {
+            color: #9c27b0;
+            margin-bottom: 0.5rem;
+        }
+
+        .figure-card .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .expandable-section {
+            background: white;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            background: #9c27b0;
+            color: white;
+            padding: 1.2rem;
+            cursor: pointer;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .section-header:hover {
+            background: #c2185b;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .section-content.active {
+            max-height: 6000px;
+        }
+
+        .section-body {
+            padding: 2rem;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .subtopics-grid,
+            .key-figures,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+    
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Historia de los Procesos de Género</h1>
+        <p>La evolución de los roles, derechos y luchas por la igualdad de género</p>
+        <a href="index.html" class="back-btn">← Volver al inicio</a>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>¿Qué son los Procesos de Género?</h2>
+            <p style="text-align: justify; line-height: 1.8;">
+                Los procesos de género son los cambios históricos, sociales, culturales y políticos que han transformado
+                las relaciones entre hombres y mujeres, así como las construcciones de masculinidad, feminidad y
+                diversidad sexual.
+                Desde el patriarcado ancestral hasta la lucha actual por la igualdad y los derechos de las personas
+                LGBTIQ+.
+            </p>
+        </div>
+
+        <!-- Línea de Tiempo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('timeline')">
+                <h2>Línea de Tiempo: Procesos de Género</h2>
+                <span class="toggle-icon" id="icon-timeline">▼</span>
+            </div>
+            <div class="section-content" id="timeline">
+                <div class="section-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Siglo V a.C.</div>
+                            <h4>Antigua Grecia</h4>
+                            <p>Las mujeres son ciudadanas de segunda. Platón propone igualdad en "La República", pero no
+                                se aplica.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1792</div>
+                            <h4>Mary Wollstonecraft</h4>
+                            <p>Publica "Vindicación de los derechos de la mujer" – considerada la primera obra feminista
+                                moderna.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1848</div>
+                            <h4>Declaración de Seneca Falls</h4>
+                            <p>Primera convención por los derechos de la mujer en EE.UU. Exigen voto y educación.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1920 / 1952</div>
+                            <h4>Sufragio femenino</h4>
+                            <p>EE.UU. (1920), Guatemala (1952) y muchos países latinoamericanos conceden el voto a las
+                                mujeres.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1979</div>
+                            <h4>CEDAW</h4>
+                            <p>ONU aprueba la Convención sobre la Eliminación de Todas las Formas de Discriminación
+                                contra la Mujer.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1995</div>
+                            <h4>Conferencia de Beijing</h4>
+                            <p>Se adopta la Plataforma de Acción más importante para la igualdad de género.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2018</div>
+                            <h4>#NiUnaMenos y #MeToo</h4>
+                            <p>Movimientos masivos contra la violencia de género y el acoso sexual.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conceptos Clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('conceptos')">
+                <h2>Conceptos Fundamentales de Género</h2>
+                <span class="toggle-icon" id="icon-conceptos">▼</span>
+            </div>
+            <div class="section-content" id="conceptos">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Sexo vs Género</h3>
+                            <p><strong>Sexo:</strong> Características biológicas (cromosomas, hormonas, anatomía).</p>
+                            <p><strong>Género:</strong> Construcción social y cultural de lo que significa ser
+                                hombre/mujer.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Patriarcado</h3>
+                            <p>Sistema social donde el poder está principalmente en manos de los hombres y se privilegia
+                                lo masculino.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Interseccionalidad</h3>
+                            <p>Término acuñado por Kimberlé Crenshaw (1989). La opresión de género se cruza con raza,
+                                clase, orientación sexual, discapacidad, etc.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Equidad vs Igualdad</h3>
+                            <p><strong>Igualdad:</strong> Trato idéntico.</p>
+                            <p><strong>Equidad:</strong> Justicia que considera las diferentes necesidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Figuras Clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('figuras')">
+                <h2>Mujeres y Activistas Clave</h2>
+                <span class="toggle-icon" id="icon-figuras">▼</span>
+            </div>
+            <div class="section-content" id="figuras">
+                <div class="section-body">
+                    <div class="key-figures">
+                        <div class="figure-card">
+                            <h4>Olympe de Gouges</h4>
+                            <div class="date">1748-1793</div>
+                            <p>Declaración de los Derechos de la Mujer y de la Ciudadana (1791).</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Emmeline Pankhurst</h4>
+                            <div class="date">1858-1928</div>
+                            <p>Líder sufragista británica. Lema: "Hechos, no palabras".</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Rosa Parks</h4>
+                            <div class="date">1913-2005</div>
+                            <p>Su negativa a ceder el asiento desencadenó el boicot de autobuses de Montgomery.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Alaíde Foppa</h4>
+                            <div class="date">1914-1980</div>
+                            <p>Poeta y feminista guatemalteca, desaparecida durante la guerra civil.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Rigoberta Menchú</h4>
+                            <div class="date">1959-)</div>
+                            <p>Nobel de la Paz 1992. Defensora de derechos indígenas y de género.</p>
+                        </div>
+                        <div class="figure-card">
+                            <h4>Malala Yousafzai</h4>
+                            <div class="date">1997-)</div>
+                            <p>Nobel de la Paz 2014. Lucha por la educación de las niñas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('stats')">
+                <h2>Datos de igualdad y genero </h2>
+                <span class="toggle-icon" id="icon-stats">▼</span>
+            </div>
+            <div class="section-content" id="stats">
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">135</div>
+                            <div class="stat-label">Años para cerrar la brecha global (2024)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">26%</div>
+                            <div class="stat-label">Mujeres en parlamentos mundiales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">18%</div>
+                            <div class="stat-label">Brecha salarial global de género</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1 de cada 3</div>
+                            <div class="stat-label">Mujeres ha sufrido violencia física/sexual</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">64%</div>
+                            <div class="stat-label">Mujeres mayas en Guatemala viven en pobreza</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1952</div>
+                            <div class="stat-label">Año en que las mujeres votaron por primera vez en Guatemala</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Género en Guatemala -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('guatemala')">
+                <h2>Procesos de Género en Guatemala</h2>
+                <span class="toggle-icon" id="icon-guatemala">▼</span>
+            </div>
+            <div class="section-content" id="guatemala">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Mujeres mayas</h3>
+                            <p>Doble discriminación: por género y por etnia. Altas tasas de violencia y exclusión
+                                educativa.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Ley contra el Femicidio (2008)</h3>
+                            <p>Primera ley en América Latina que tipifica el femicidio como delito.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Acuerdos de Paz (1996)</h3>
+                            <p>Incluyen compromisos específicos sobre derechos de las mujeres.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Colectivos feministas actuales</h3>
+                            <p>8M, Ni Una Menos, Colectiva Lemoon, Mujeres Ixchel, Red Noviolencia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desafíos Actuales -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('desafios')">
+                <h2>Desafíos Actuales</h2>
+                <span class="toggle-icon" id="icon-desafios">▼</span>
+            </div>
+            <div class="section-content" id="desafios">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Violencia de género</h3>
+                            <p>Guatemala tiene una de las tasas más altas de femicidio en América Latina.</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Embarazo adolescente</h3>
+                            <p>Una de las tasas más altas del continente. Principal causa de deserción escolar femenina.
+                            </p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Subrepresentación política</h3>
+                            <p>Solo 19% de diputadas en el Congreso (2024).</p>
+                        </div>
+                        <div class="subtopic-card">
+                            <h3>Diversidad sexual</h3>
+                            <p>Persiste discriminación y violencia contra personas LGBTIQ+.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('juego')">
+                <h2>Quiz: Procesos de Género</h2>
+                <span class="toggle-icon" id="icon-juego">▼</span>
+            </div>
+            <div class="section-content" id="juego">
+                <div class="section-body">
+                    <h3 style="text-align: center; margin-bottom: 1.5rem;">Quiz Interactivo</h3>
+                    <div id="quiz-genero"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 <strong>HISTORIA DE LOS PROCESOS DE GÉNERO</strong> | Proyecto Educativo</p>
+    </footer>
+
+    <script>
+        function toggleSection(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        const preguntas = [
+            { pregunta: "¿En qué año votaron por primera vez las mujeres en Guatemala?", opciones: ["1944", "1952", "1965"], respuesta: 1 },
+            { pregunta: "¿Quién escribió 'Vindicación de los derechos de la mujer' en 1792?", opciones: ["Simone de Beauvoir", "Mary Wollstonecraft", "Virginia Woolf"], respuesta: 1 },
+            { pregunta: "¿Qué es el patriarcado?", opciones: ["Sistema donde las mujeres tienen el poder", "Sistema donde el poder está principalmente en manos de los hombres", "Igualdad total"], respuesta: 1 },
+            { pregunta: "¿Qué país aprobó en 2008 la primera ley contra el femicidio de América Latina?", opciones: ["México", "Guatemala", "Argentina"], respuesta: 1 },
+            { pregunta: "¿Quién acuñó el término 'interseccionalidad'?", opciones: ["Kimberlé Crenshaw", "Judith Butler", "Bell Hooks"], respuesta: 0 }
+        ];
+
+        let indice = 0, puntaje = 0;
+        function mostrarPregunta() {
+            const q = preguntas[indice];
+            document.getElementById("quiz-genero").innerHTML = `
+                <div style="background:white;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.2);text-align:center;">
+                    <h3 style="color:#9c27b0;margin-bottom:15px;">${q.pregunta}</h3>
+                    ${q.opciones.map((op, i) => `
+                        <button onclick="verificar(${i})" style="display:block;width:100%;margin:10px 0;padding:12px;background:#9c27b0;color:white;border:none;border-radius:8px;cursor:pointer;">
+                            ${op}
+                        </button>`).join("")}
+                    <p style="margin-top:15px;color:#555;">Pregunta ${indice + 1} de ${preguntas.length}</p>
+                </div>`;
+        }
+        function verificar(r) {
+            if (r === preguntas[indice].respuesta) { puntaje++; alert("¡Correcto!"); }
+            else alert("Incorrecto");
+            indice++;
+            if (indice < preguntas.length) mostrarPregunta();
+            else document.getElementById("quiz-genero").innerHTML = `
+                <div style="background:white;padding:25px;border-radius:10px;text-align:center;">
+                    <h2 style="color:#9c27b0;">¡Fin del quiz!</h2>
+                    <p style="font-size:1.3rem;">Puntaje: ${puntaje}/${preguntas.length}</p>
+                    <button onclick="location.reload()" style="margin-top:20px;padding:12px 25px;background:#9c27b0;color:white;border:none;border-radius:8px;cursor:pointer;">
+                        Volver a intentar
+                    </button>
+                </div>`;
+        }
+        window.addEventListener("load", mostrarPregunta);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etnocentrismo y Relativismo Cultural</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FFE66D 0%, #f4c430 100%);
+            padding: 2rem;
+            text-align: center;
+            color: #333;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #000;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-section h2 {
+            color: #f4c430;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .expandable-section {
+            background: white;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            background: #FFE66D;
+            color: #333;
+            padding: 1.2rem;
+            cursor: pointer;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .section-header:hover {
+            background: #f4c430;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .section-content.active {
+            max-height: 5000px;
+        }
+
+        .section-body {
+            padding: 2rem;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .subtopics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .subtopic-card {
+            background: #fffef0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #f4c430;
+        }
+
+        .subtopic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subtopic-card h3 {
+            color: #f4c430;
+            margin-bottom: 1rem;
+        }
+
+        .subtopic-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .concept-box {
+            background: #fffef0;
+            border-left: 4px solid #f4c430;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .concept-box h4 {
+            color: #f4c430;
+            margin-bottom: 0.8rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #FFE66D;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #fffef0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #f4c430;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: #f4c430;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .figure-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .figure-card h4 {
+            color: #f4c430;
+            margin-bottom: 0.5rem;
+        }
+
+        .figure-card .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Matching Game */
+        .match-game {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .match-card {
+            background: #fff;
+            border: 3px solid #f4c430;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            font-weight: 500;
+        }
+
+        .match-card:hover:not(.matched) {
+            background: #fffef0;
+            transform: scale(1.02);
+        }
+
+        .match-card.selected {
+            background: #FFE66D;
+            border-color: #f4c430;
+        }
+
+        .match-card.matched {
+            background: #90EE90;
+            border-color: #28a745;
+            cursor: default;
+        }
+
+        .match-card.wrong {
+            background: #FFB6C1;
+            border-color: #dc3545;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .game-result {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .game-result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .game-btn {
+            background: #f4c430;
+            color: #333;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 1.5rem auto 0;
+        }
+
+        .game-btn:hover {
+            background: #FFE66D;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #FFE66D 0%, #f4c430 100%);
+            color: #333;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+
+            .subtopics-grid,
+            .key-figures {
+                grid-template-columns: 1fr;
+            }
+
+            .match-game {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1> Etnocentrismo y Relativismo Cultural</h1>
+        <p>Comprendiendo la diversidad y el respeto intercultural</p>
+        <a href="cultura.html" class="back-btn">← Volver al inicio</a>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>Perspectivas Culturales</h2>
+            <p style="text-align: justify; line-height: 1.8;">
+                El etnocentrismo y el relativismo cultural representan dos formas opuestas de comprender y relacionarse
+                con la diversidad cultural.
+                Mientras el etnocentrismo juzga otras culturas desde la propia perspectiva, el relativismo cultural
+                propone entender cada cultura
+                en sus propios términos, sin imponer valores externos.
+            </p>
+        </div>
+
+        <!-- Definiciones Fundamentales -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('definiciones')">
+                <h2> Conceptos Fundamentales</h2>
+                <span class="toggle-icon" id="icon-definiciones">▼</span>
+            </div>
+            <div class="section-content" id="definiciones">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3> Etnocentrismo</h3>
+                            <p><strong>Definición:</strong> Tendencia a juzgar otras culturas usando los valores y
+                                normas de la propia cultura como estándar universal.</p>
+                            <p><strong>Características:</strong></p>
+                            <ul>
+                                <li>Visión de superioridad cultural</li>
+                                <li>Rechazo o desprecio de lo "diferente"</li>
+                                <li>Evaluación desde marcos propios</li>
+                                <li>Falta de comprensión contextual</li>
+                            </ul>
+                            <p><strong>Origen del término:</strong> Del griego "ethnos" (pueblo) + "kentron" (centro),
+                                acuñado por William G. Sumner en 1906.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Relativismo Cultural</h3>
+                            <p><strong>Definición:</strong> Perspectiva que sostiene que las creencias y prácticas
+                                culturales deben entenderse dentro de su propio contexto.</p>
+                            <p><strong>Principios:</strong></p>
+                            <ul>
+                                <li>No hay culturas superiores o inferiores</li>
+                                <li>Los valores son culturalmente específicos</li>
+                                <li>Comprensión contextual necesaria</li>
+                                <li>Suspensión del juicio moral externo</li>
+                            </ul>
+                            <p><strong>Pionero:</strong> Franz Boas (1858-1942), "padre del relativismo cultural".</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Diversidad Cultural</h3>
+                            <p><strong>Definición:</strong> Variedad de expresiones culturales que existen en el mundo y
+                                coexisten en una misma sociedad.</p>
+                            <p><strong>Manifestaciones:</strong></p>
+                            <ul>
+                                <li>Idiomas y dialectos</li>
+                                <li>Costumbres y tradiciones</li>
+                                <li>Sistemas de creencias</li>
+                                <li>Expresiones artísticas</li>
+                                <li>Formas de organización social</li>
+                            </ul>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Interculturalidad</h3>
+                            <p><strong>Definición:</strong> Interacción respetuosa y equitativa entre diferentes
+                                culturas.</p>
+                            <p><strong>Objetivos:</strong></p>
+                            <ul>
+                                <li>Diálogo intercultural genuino</li>
+                                <li>Respeto mutuo y reciprocidad</li>
+                                <li>Reconocimiento de derechos culturales</li>
+                                <li>Convivencia pacífica en diversidad</li>
+                            </ul>
+                            <p><strong>Diferencia con multiculturalismo:</strong> La interculturalidad implica
+                                interacción activa, no solo coexistencia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparación Etnocentrismo vs Relativismo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('comparacion')">
+                <h2> Etnocentrismo vs Relativismo Cultural</h2>
+                <span class="toggle-icon" id="icon-comparacion">▼</span>
+            </div>
+            <div class="section-content" id="comparacion">
+                <div class="section-body">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Etnocentrismo</th>
+                                <th>Relativismo Cultural</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Perspectiva</strong></td>
+                                <td>"Mi cultura es el estándar"</td>
+                                <td>"Cada cultura es válida en su contexto"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Evaluación</strong></td>
+                                <td>Juzga otras culturas como superiores/inferiores</td>
+                                <td>Evita juicios de valor absolutos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actitud</strong></td>
+                                <td>Cerrada, defensiva</td>
+                                <td>Abierta, comprensiva</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Consecuencias</strong></td>
+                                <td>Prejuicios, discriminación, conflictos</td>
+                                <td>Tolerancia, respeto, diálogo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ejemplos históricos</strong></td>
+                                <td>Colonialismo, genocidios culturales</td>
+                                <td>Antropología moderna, derechos indígenas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="concept-box">
+                        <h4>Límites del Relativismo Cultural</h4>
+                        <p>Aunque el relativismo cultural promueve la tolerancia, existe debate sobre sus límites cuando
+                            prácticas culturales violan derechos humanos fundamentales (mutilación genital, esclavitud,
+                            violencia de género). El desafío es equilibrar respeto cultural con derechos humanos
+                            universales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historia y Evolución -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('historia')">
+                <h2>Historia del Etnocentrismo</h2>
+                <span class="toggle-icon" id="icon-historia">▼</span>
+            </div>
+            <div class="section-content" id="historia">
+                <div class="section-body">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Siglo XV-XIX</div>
+                        <h4>Era Colonial</h4>
+                        <p>Potencias europeas justificaron la colonización bajo el pretexto de "civilizar" pueblos
+                            "primitivos". Destrucción sistemática de culturas indígenas en América, África y Asia. "La
+                            misión civilizadora" fue la máscara ideológica del etnocentrismo extremo.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1871</div>
+                        <h4>Evolucionismo Cultural</h4>
+                        <p>Edward Tylor propone que todas las sociedades evolucionan de "salvajismo" a "barbarie" y
+                            finalmente a "civilización". Esta teoría, aunque pionera, reflejaba etnocentrismo al situar
+                            a Europa como cúspide evolutiva.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1906</div>
+                        <h4>Acuñación del término "Etnocentrismo"</h4>
+                        <p>William G. Sumner introduce el concepto en su obra "Folkways", definiéndolo como "la visión
+                            de que el propio grupo es el centro de todo, y todos los demás se miden en referencia a él".
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1920s-1940s</div>
+                        <h4>Emergencia del Relativismo Cultural</h4>
+                        <p>Franz Boas y sus estudiantes (Margaret Mead, Ruth Benedict) revolucionan la antropología.
+                            Proponen estudiar culturas sin prejuicios, cada una en sus propios términos. Benedict acuña
+                            el concepto de "configuración cultural".</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1948</div>
+                        <h4>Declaración Universal de Derechos Humanos</h4>
+                        <p>Tensión entre universalismo (derechos humanos) y relativismo cultural. La ONU reconoce
+                            derechos fundamentales, pero el debate sobre su aplicación universal vs. respeto cultural
+                            continúa.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1989</div>
+                        <h4>Convenio 169 OIT</h4>
+                        <p>Reconocimiento internacional del derecho de pueblos indígenas a mantener y desarrollar su
+                            identidad cultural. Guatemala lo ratifica en 1996.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2007</div>
+                        <h4>Declaración ONU sobre Derechos de Pueblos Indígenas</h4>
+                        <p>Reconoce el derecho a mantener y fortalecer instituciones, culturas y tradiciones, y a
+                            desarrollarse de acuerdo con sus propias aspiraciones y necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Antropólogos Clave -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('antropologos')">
+                <h2> Antropólogos y Pensadores Clave</h2>
+                <span class="toggle-icon" id="icon-antropologos">▼</span>
+            </div>
+            <div class="section-content" id="antropologos">
+                <div class="section-body">
+                    <div class="key-figures">
+                        <div class="figure-card">
+                            <h4>Franz Boas</h4>
+                            <div class="date">1858-1942</div>
+                            <p><strong>Contribución:</strong> Padre del relativismo cultural y la antropología cultural
+                                moderna.</p>
+                            <p><strong>Obra:</strong> "The Mind of Primitive Man" (1911) - combatió el racismo
+                                científico.</p>
+                            <p><strong>Legado:</strong> Fundó la antropología estadounidense, enfatizando trabajo de
+                                campo y respeto cultural.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Bronisław Malinowski</h4>
+                            <div class="date">1884-1942</div>
+                            <p><strong>Contribución:</strong> Desarrolló el método etnográfico de observación
+                                participante.</p>
+                            <p><strong>Obra:</strong> "Argonauts of the Western Pacific" (1922)</p>
+                            <p><strong>Principio:</strong> Entender la cultura desde el punto de vista nativo ("from the
+                                native's point of view").</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Ruth Benedict</h4>
+                            <div class="date">1887-1948</div>
+                            <p><strong>Contribución:</strong> Desarrolló el concepto de "configuración cultural" - cada
+                                cultura es única e integrada.</p>
+                            <p><strong>Obra:</strong> "Patterns of Culture" (1934)</p>
+                            <p><strong>Impacto:</strong> Combatió el etnocentrismo mostrando la validez de diferentes
+                                formas culturales.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Margaret Mead</h4>
+                            <div class="date">1901-1978</div>
+                            <p><strong>Contribución:</strong> Estudió cómo la cultura moldea personalidad y roles de
+                                género.</p>
+                            <p><strong>Obra:</strong> "Coming of Age in Samoa" (1928)</p>
+                            <p><strong>Mensaje:</strong> Lo que consideramos "natural" es frecuentemente cultural.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Melville Herskovits</h4>
+                            <div class="date">1895-1963</div>
+                            <p><strong>Contribución:</strong> Defensor radical del relativismo cultural.</p>
+                            <p><strong>Postura:</strong> Criticó la Declaración Universal de DDHH por imponer valores
+                                occidentales.</p>
+                            <p><strong>Controversia:</strong> Su posición extrema generó debate sobre límites del
+                                relativismo.</p>
+                        </div>
+
+                        <div class="figure-card">
+                            <h4>Claude Lévi-Strauss</h4>
+                            <div class="date">1908-2009</div>
+                            <p><strong>Contribución:</strong> Estructuralismo - todas las culturas comparten estructuras
+                                mentales profundas.</p>
+                            <p><strong>Paradoja:</strong> Relativismo cultural + universalismo estructural.</p>
+                            <p><strong>Obra:</strong> "Race and History" (1952) - contra el etnocentrismo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplos Históricos -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('ejemplos')">
+                <h2> Ejemplos Históricos de Etnocentrismo</h2>
+                <span class="toggle-icon" id="icon-ejemplos">▼</span>
+            </div>
+            <div class="section-content" id="ejemplos">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3> Conquista de América</h3>
+                            <p><strong>Período:</strong> Siglo XVI en adelante</p>
+                            <p><strong>Manifestaciones:</strong></p>
+                            <ul>
+                                <li>Destrucción de códices mayas y aztecas</li>
+                                <li>Prohibición de religiones ancestrales</li>
+                                <li>Imposición del cristianismo por la fuerza</li>
+                                <li>Consideración de indígenas como "sin alma" (Controversia de Valladolid, 1550-1551)
+                                </li>
+                            </ul>
+                            <p><strong>Resultado:</strong> Genocidio cultural masivo, pérdida de conocimientos
+                                ancestrales.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> "Scramble for Africa"</h3>
+                            <p><strong>Período:</strong> 1881-1914</p>
+                            <p><strong>Manifestaciones:</strong></p>
+                            <ul>
+                                <li>División arbitraria de África (Conferencia de Berlín, 1884-1885)</li>
+                                <li>"La carga del hombre blanco" - Rudyard Kipling (1899)</li>
+                                <li>Imposición de fronteras sin respeto a etnias existentes</li>
+                                <li>Explotación justificada como "civilización"</li>
+                            </ul>
+                            <p><strong>Legado:</strong> Conflictos étnicos actuales derivados de fronteras coloniales.
+                            </p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Escuelas Residenciales Indígenas</h3>
+                            <p><strong>Lugar:</strong> Canadá, EE.UU., Australia</p>
+                            <p><strong>Período:</strong> Siglo XIX - década de 1990</p>
+                            <p><strong>Objetivo declarado:</strong> "Kill the Indian, save the man"</p>
+                            <p><strong>Prácticas:</strong></p>
+                            <ul>
+                                <li>Separación forzada de familias</li>
+                                <li>Prohibición de idiomas nativos</li>
+                                <li>Castigos por prácticas culturales</li>
+                                <li>Aculturación forzada</li>
+                            </ul>
+                            <p><strong>Consecuencias:</strong> Trauma intergeneracional, pérdida lingüística y cultural.
+                            </p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>🇩🇪 Nazismo</h3>
+                            <p><strong>Período:</strong> 1933-1945</p>
+                            <p><strong>Ideología:</strong> Supremacía aria, pureza racial</p>
+                            <p><strong>Manifestaciones extremas:</strong></p>
+                            <ul>
+                                <li>Holocausto (6 millones de judíos)</li>
+                                <li>Persecución de romaníes, eslavos, otros</li>
+                                <li>Propaganda de superioridad racial</li>
+                                <li>Pseudociencia eugenésica</li>
+                            </ul>
+                            <p><strong>Lección:</strong> El etnocentrismo extremo conduce al genocidio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Casos Contemporáneos -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('contemporaneo')">
+                <h2> Etnocentrismo en el Mundo Contemporáneo</h2>
+                <span class="toggle-icon" id="icon-contemporaneo">▼</span>
+            </div>
+            <div class="section-content" id="contemporaneo">
+                <div class="section-body">
+                    <div class="subtopics-grid">
+                        <div class="subtopic-card">
+                            <h3>Medios de Comunicación</h3>
+                            <p><strong>Manifestaciones:</strong></p>
+                            <ul>
+                                <li>Estándares de belleza eurocéntricos</li>
+                                <li>Representación estereotipada de culturas no occidentales</li>
+                                <li>"Exotización" de lo diferente</li>
+                                <li>Invisibilización de perspectivas no occidentales</li>
+                            </ul>
+                            <p><strong>Ejemplo:</strong> Hollywood frecuentemente retrata culturas orientales o
+                                africanas desde perspectiva occidental, con estereotipos.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Apropiación Cultural</h3>
+                            <p><strong>Definición:</strong> Adopción de elementos culturales por grupos dominantes sin
+                                reconocimiento, respeto ni compensación.</p>
+                            <p><strong>Ejemplos:</strong></p>
+                            <ul>
+                                <li>Uso comercial de diseños mayas/aztecas sin permiso</li>
+                                <li>Festivales de música usando tocados indígenas como moda</li>
+                                <li>Marcas globales vendiendo "estilo étnico"</li>
+                            </ul>
+                            <p><strong>Diferencia clave:</strong> Apreciación cultural (respeto) vs. apropiación
+                                (explotación).</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3>Políticas de Inmigración</h3>
+                            <p><strong>Manifestaciones etnocéntricas:</strong></p>
+                            <ul>
+                                <li>Discurso de "amenaza cultural"</li>
+                                <li>Requerimientos de asimilación total</li>
+                                <li>Discriminación basada en origen nacional/étnico</li>
+                                <li>Retórica nacionalista excluyente</li>
+                            </ul>
+                            <p><strong>Contraposición:</strong> Políticas multiculturales que celebran diversidad.</p>
+                        </div>
+
+                        <div class="subtopic-card">
+                            <h3> Educación</h3>
+                            <p><strong>Etnocentrismo educativo:</strong></p>
+                            <ul>
+                                <li>Currículos centrados en historia/cultura occidental</li>
+                                <li>Invisibilización de contribuciones no occidentales</li>
+                                <li>Enseñanza de un solo idioma (monolingüismo)</li>
+                                <li>Falta de perspectivas indígenas/afrodescendientes</li>
+                            </ul>
+                            <p><strong>Solución:</strong> Educación intercultural bilingüe, currículos inclusivos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Superando el Etnocentrismo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('superar')">
+                <h2>Cómo Superar el Etnocentrismo</h2>
+                <span class="toggle-icon" id="icon-superar">▼</span>
+            </div>
+            <div class="section-content" id="superar">
+                <div class="section-body">
+                    <div class="concept-box">
+                        <h4> Estrategias Individuales</h4>
+                        <ul>
+                            <li><strong>Autoconciencia:</strong> Reconocer nuestros propios sesgos culturales</li>
+                            <li><strong>Educación:</strong> Aprender sobre otras culturas con fuentes confiables</li>
+                            <li><strong>Empatía cultural:</strong> Intentar comprender desde la perspectiva del otro
+                            </li>
+                            <li><strong>Suspensión del juicio:</strong> Evitar evaluaciones inmediatas basadas en
+                                nuestros valores</li>
+                            <li><strong>Experiencia directa:</strong> Interactuar respetuosamente con personas de otras
+                                culturas</li>
+                            <li><strong>Cuestionamiento:</strong> Preguntar "¿por qué pienso esto?" cuando juzgamos algo
+                                como "raro"</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-box">
+                        <h4>Estrategias Institucionales</h4>
+                        <ul>
+                            <li><strong>Educación intercultural:</strong> Currículos que incluyan múltiples perspectivas
+                            </li>
+                            <li><strong>Políticas públicas inclusivas:</strong> Reconocimiento de derechos culturales
+                            </li>
+                            <li><strong>Medios de comunicación responsables:</strong> Representación diversa y auténtica
+                            </li>
+                            <li><strong>Legislación antidiscriminación:</strong> Protección legal contra prejuicios</li>
+                            <li><strong>Espacios de diálogo intercultural:</strong> Fomento del encuentro respetuoso
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-box">
+                        <h4>🇬🇹 En el Contexto Guatemalteco</h4>
+                        <p><strong>Desafíos:</strong></p>
+                        <ul>
+                            <li>Discriminación histórica contra pueblos indígenas</li>
+                            <li>Racismo estructural persistente</li>
+                            <li>Brechas educativas entre poblaciones</li>
+                            <li>Estereotipos negativos en medios</li>
+                        </ul>
+                        <p><strong>Avances:</strong></p>
+                        <ul>
+                            <li>Reconocimiento constitucional de pueblos indígenas (1985)</li>
+                            <li>Educación bilingüe intercultural</li>
+                            <li>Acuerdos de Paz (1996) - reconocimiento de identidad maya</li>
+                            <li>Movimientos indígenas fuertes y organizados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Juego Interactivo -->
+        <div class="expandable-section">
+            <div class="section-header" onclick="toggleSection('juego')">
+                <h2>Juego Interactivo: Relaciona Conceptos</h2>
+                <span class="toggle-icon" id="icon-juego">▼</span>
+            </div>
+            <div class="section-content" id="juego">
+                <div class="section-body">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">🔗 Relaciona Conceptos</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">Encuentra las parejas correctas
+                        de conceptos relacionados</p>
+                    <div id="match-game"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 <strong>ETNOCENTRISMO Y RELATIVISMO CULTURAL</strong> | Proyecto Educativo</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Promoviendo el respeto y la comprensión intercultural</p>
+    </footer>
+
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const icon = document.getElementById('icon-' + sectionId);
+
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Matching Game
+        const pairs = [
+            { id: 1, text: "Etnocentrismo", match: "Juzgar otras culturas desde la propia" },
+            { id: 2, text: "Relativismo Cultural", match: "Entender culturas en su contexto" },
+            { id: 3, text: "Diversidad Cultural", match: "Variedad de expresiones culturales" },
+            { id: 4, text: "Prejuicio Cultural", match: "Opinión preconcebida sin fundamento" }
+        ];
+
+        let cards = [];
+        let selectedCards = [];
+        let matchedPairs = 0;
+
+        function initMatchGame() {
+            matchedPairs = 0;
+            selectedCards = [];
+            cards = [];
+
+            pairs.forEach(pair => {
+                cards.push({ id: pair.id, text: pair.text, type: 'concept' });
+                cards.push({ id: pair.id, text: pair.match, type: 'definition' });
+            });
+
+            cards = shuffleArray(cards);
+
+            let html = '<div class="match-game">';
+            cards.forEach((card, index) => {
+                html += `
+                    <div class="match-card" onclick="selectCard(${index})" data-id="${card.id}">
+                        ${card.text}
+                    </div>
+                `;
+            });
+            html += '</div><div id="match-result"></div>';
+            html += '<button class="game-btn" onclick="initMatchGame()">Reiniciar Juego</button>';
+
+            document.getElementById('match-game').innerHTML = html;
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function selectCard(index) {
+            const cardElements = document.querySelectorAll('.match-card');
+            const card = cardElements[index];
+
+            if (card.classList.contains('matched') || card.classList.contains('selected')) return;
+            if (selectedCards.length >= 2) return;
+
+            card.classList.add('selected');
+            selectedCards.push({ index, id: cards[index].id, element: card });
+
+            if (selectedCards.length === 2) {
+                setTimeout(checkMatch, 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = selectedCards;
+            const resultDiv = document.getElementById('match-result');
+
+            if (card1.id === card2.id) {
+                card1.element.classList.remove('selected');
+                card2.element.classList.remove('selected');
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                matchedPairs++;
+
+                if (matchedPairs === pairs.length) {
+                    resultDiv.innerHTML = '<div class="game-result success">¡Felicidades! 🎉 Has encontrado todas las parejas correctamente.</div>';
+                }
+            } else {
+                card1.element.classList.add('wrong');
+                card2.element.classList.add('wrong');
+
+                setTimeout(() => {
+                    card1.element.classList.remove('selected', 'wrong');
+                    card2.element.classList.remove('selected', 'wrong');
+                }, 800);
+            }
+
+            selectedCards = [];
+        }
+
+        window.onload = function () {
+            initMatchGame();
+        };
+    </script>
+</body>
+
+</html>
